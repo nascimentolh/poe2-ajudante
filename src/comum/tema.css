@@ -1,0 +1,73 @@
+@import url("../../node_modules/@fontsource/alegreya/500.css");
+@import url("../../node_modules/@fontsource/alegreya/700.css");
+@import url("../../node_modules/@fontsource/alegreya/400-italic.css");
+@import url("../../node_modules/@fontsource/alegreya-sans/400.css");
+@import url("../../node_modules/@fontsource/alegreya-sans/500.css");
+@import url("../../node_modules/@fontsource/alegreya-sans/700.css");
+
+:root {
+  /* Pedra, pergaminho e os dois metais das moedas */
+  --pedra: #1d1619;
+  --pedra-2: #271e22;
+  --pedra-3: #33282c;
+  --veio: #46373b;
+  --pergaminho: #ebe1d1;
+  --pergaminho-2: #b3a497;
+  --pergaminho-3: #8a7b72;
+  --ouro: #d9a74a;
+  --verdete: #5bb3a2;
+  --verdete-escuro: #2f6b61;
+  --sangue: #d97a68;
+
+  /* Raridades do jogo: só onde informam algo */
+  --r-normal: #d6d2cc;
+  --r-magic: #9a9cff;
+  --r-rare: #e9d96c;
+  --r-unique: #d08a4c;
+  --r-currency: #cdb67a;
+  --r-gem: #3fb8ac;
+
+  --serif: "Alegreya", Georgia, serif;
+  --sans: "Alegreya Sans", "Segoe UI", sans-serif;
+
+  /* Escala tipográfica (razão ~1.25) */
+  --t-xs: 12px; --t-s: 13.5px; --t-m: 15.5px; --t-l: 19px; --t-xl: 24px; --t-xxl: 38px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--pedra);
+  color: var(--pergaminho);
+  font: 400 var(--t-m)/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--verdete-escuro); color: #fff; }
+
+button {
+  font: 500 var(--t-s)/1 var(--sans);
+  color: var(--pergaminho);
+  background: transparent;
+  border: 1px solid var(--veio);
+  border-radius: 999px;
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: background-color .15s, border-color .15s, color .15s;
+}
+button:hover { border-color: var(--verdete); color: #fff; }
+button.primario { background: var(--verdete); border-color: var(--verdete); color: #10201d; font-weight: 700; }
+button.primario:hover { background: #6cc6b4; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 2px solid var(--verdete); outline-offset: 2px; }
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-thumb { background: var(--pedra-3); border-radius: 10px; border: 3px solid var(--pedra); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+kbd { font: 700 var(--t-xs) var(--sans); border: 1px solid var(--veio); border-bottom-width: 2px; border-radius: 4px; padding: 1px 6px; color: var(--pergaminho); }
+
+/* Botão com cara de link */
+button.link { border: 0; padding: 0; color: var(--verdete); text-decoration: underline; text-underline-offset: 3px; font-size: inherit; border-radius: 0; }

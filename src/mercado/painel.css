@@ -1,0 +1,35 @@
+/* Aba Mercado */
+.painel-mercado .vazio, .painel-mercado .explica { color: var(--pergaminho-2); font-size: var(--t-s); margin: 0 0 12px; }
+
+.sessao { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px; align-items: end; }
+.total { margin: 0; font: 700 44px/1 var(--serif); color: var(--ouro); letter-spacing: -.01em; font-variant-numeric: lining-nums; }
+.ritmo { margin: 10px 0 0; color: var(--pergaminho-2); font-size: var(--t-s); }
+.ritmo b { color: var(--pergaminho); font-weight: 500; }
+
+/* Uma coluna por hora de jogo */
+.barras { display: flex; align-items: stretch; gap: 6px; height: 120px; }
+.barra { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0; }
+.barra .coluna { width: 100%; max-width: 34px; background: var(--ouro); border-radius: 4px 4px 0 0; opacity: .85; }
+.barra .v { font-size: 10.5px; color: var(--pergaminho-2); white-space: nowrap; margin-bottom: 3px; }
+.barra .h { font-size: var(--t-xs); color: var(--pergaminho-3); margin-top: 4px; border-top: 1px solid var(--veio); width: 100%; text-align: center; padding-top: 3px; }
+
+.recentes, .alertas-preco { list-style: none; margin: 18px 0 14px; padding: 0; }
+.recentes li { display: grid; grid-template-columns: 28px 1fr auto auto; gap: 12px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--pedra-2); font-size: var(--t-s); }
+.recentes img, .alertas-preco img { width: 28px; height: 28px; object-fit: contain; }
+.recentes .quando { color: var(--pergaminho-3); font-size: var(--t-xs); }
+.painel-mercado .p { color: var(--ouro); font-variant-numeric: lining-nums tabular-nums; }
+
+.novo-alerta { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, .8fr) auto; gap: 10px; align-items: end; }
+.novo-alerta label { display: grid; gap: 4px; font-size: var(--t-s); color: var(--pergaminho-2); }
+.novo-alerta :is(input, select) { height: 40px; background: var(--pedra-2); border: 1px solid var(--veio); border-radius: 8px; padding: 8px 10px; color: var(--pergaminho); font: inherit; min-width: 0; }
+.novo-alerta :is(input, select):focus { outline: 0; border-color: var(--verdete); }
+.msg-alerta { min-height: 1.4em; margin: 8px 0 0; font-size: var(--t-s); }
+.msg-alerta .ok { color: var(--verdete); } .msg-alerta .erro { color: var(--sangue); }
+
+.alertas-preco li { display: grid; grid-template-columns: 28px 1fr auto auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--pedra-2); }
+.alertas-preco b { display: block; font-weight: 500; }
+.alertas-preco div span { font-size: var(--t-xs); color: var(--pergaminho-3); }
+.alertas-preco .bateu div span { color: var(--verdete); }
+.alertas-preco button { padding: 5px 12px; font-size: var(--t-xs); }
+
+@media (max-width: 900px) { .sessao, .novo-alerta { grid-template-columns: 1fr; } }

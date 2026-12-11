@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Item</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https://assets.poe.ninja https://web.poecdn.com data:; style-src 'self' 'unsafe-inline'; font-src 'self'">
+<link rel="stylesheet" href="../comum/tema.css">
+<style>
+  html, body { background: transparent; height: 100%; }
+  .painel {
+    height: calc(100% - 8px); margin: 4px; display: flex; flex-direction: column;
+    background: var(--pedra); border: 1px solid var(--veio); border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.55);
+    overflow: hidden;
+    animation: abre .14s ease-out;
+  }
+  @keyframes abre { from { opacity: 0; transform: translateY(4px); } }
+  .rolagem { flex: 1; overflow-y: auto; padding: 18px 20px 8px; }
+
+  .cabeca { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: start; }
+  .nome { font: 700 var(--t-xl)/1.15 var(--serif); margin: 0; color: var(--cor, var(--pergaminho)); }
+  .base { grid-column: 1; color: var(--pergaminho-2); font-size: var(--t-s); }
+  .fechar { grid-row: 1 / 3; grid-column: 2; padding: 4px 10px; font-size: var(--t-xs); color: var(--pergaminho-3); }
+
+  /* O elemento marcante: o valor */
+  .valor { margin: 16px 0 6px; display: grid; grid-template-columns: auto 1fr; gap: 0 14px; align-items: center; }
+  .valor img { width: 48px; height: 48px; grid-row: span 2; }
+  .numero { font: 700 var(--t-xxl)/1 var(--serif); color: var(--ouro); letter-spacing: -.01em; font-variant-numeric: lining-nums; }
+  .numero.sem { font-size: var(--t-l); color: var(--pergaminho); font-weight: 500; }
+  .tendencia { display: flex; align-items: center; gap: 10px; font-size: var(--t-s); color: var(--pergaminho-2); }
+  .tendencia svg { width: 96px; height: 22px; overflow: visible; }
+  .sobe { color: var(--verdete); } .desce { color: var(--sangue); }
+  .fonte { color: var(--pergaminho-3); font-size: var(--t-xs); margin-bottom: 4px; }
+
+  .avisos { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; }
+  .avisos li { padding: 8px 12px 8px 14px; border-left: 3px solid var(--veio); background: var(--pedra-2); border-radius: 0 8px 8px 0; font-size: var(--t-s); }
+  .avisos .alto { border-color: var(--ouro); color: #f3dcb0; }
+  .avisos .bom { border-color: var(--verdete); }
+  .avisos .info { border-color: var(--r-magic); color: var(--pergaminho-2); }
+  .serve { margin: 14px 0 0; padding: 12px 14px; background: var(--pedra-2); border-radius: 10px; font-size: var(--t-s); color: var(--pergaminho-2); }
+  .serve strong { color: var(--pergaminho); font-weight: 500; }
+
+  h2 { font: 500 var(--t-m)/1.3 var(--serif); font-style: italic; color: var(--pergaminho-2); margin: 20px 0 6px; }
+  dl { margin: 0; }
+  dt { font-size: var(--t-s); color: var(--r-magic); margin-top: 10px; }
+  dt.corrompido { color: var(--sangue); }
+  dd { margin: 1px 0 0; font-size: var(--t-s); color: var(--pergaminho); }
+
+  .acoes { display: grid; gap: 6px; padding: 12px 20px 14px; border-top: 1px solid var(--pedra-3); background: var(--pedra); }
+  .acoes .linha { display: flex; gap: 8px; }
+  .acoes button { flex: 1; }
+  .acoes .secundaria button { flex: 0 1 auto; border: 0; padding: 4px 0; border-radius: 0; font-size: var(--t-s); color: var(--verdete); text-decoration: underline; text-underline-offset: 3px; }
+  .acoes .secundaria { justify-content: space-between; }
+  .acoes .secundaria button:disabled { color: var(--pergaminho-3); text-decoration: none; }
+  .rodape { padding: 0 20px 12px; font-size: 10.5px; color: var(--pergaminho-3); }
+
+  .vazio { padding: 28px 24px; }
+  .vazio p { color: var(--pergaminho-2); }
+</style></head>
+<body>
+<div class="painel" id="painel" role="dialog" aria-label="Detalhes do item">
+  <div class="rolagem vazio" id="conteudo"><p>Passe o mouse num item no jogo e aperte <kbd>Ctrl</kbd> <kbd>D</kbd>.</p></div>
+  <div class="acoes" id="acoes" hidden></div>
+  <div class="rodape">Não afiliado à Grinding Gear Games.</div>
+</div>
+<script src="../comum/ui.js"></script>
+<script src="overlay.js"></script>
+</body></html>

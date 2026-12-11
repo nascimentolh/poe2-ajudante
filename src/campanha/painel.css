@@ -1,0 +1,57 @@
+/* Aba Campanha */
+
+/* Trilha de atos: marcos ligados por uma linha, como os waypoints do jogo */
+.trilha { list-style: none; padding: 0; margin: 0 0 22px; display: grid; grid-template-columns: repeat(6, 1fr); }
+.trilha li { position: relative; }
+.trilha li + li::before { content: ""; position: absolute; top: 15px; left: -50%; width: 100%; height: 2px; background: var(--veio); }
+.trilha button { position: relative; width: 100%; border: 0; border-radius: 10px; padding: 6px 4px 10px; display: grid; justify-items: center; gap: 2px; background: transparent; color: var(--pergaminho-2); }
+.trilha button:hover { background: var(--pedra-2); }
+.trilha .marco { width: 20px; height: 20px; margin-bottom: 6px; transform: rotate(45deg); border: 2px solid var(--veio); background: var(--pedra); border-radius: 3px; }
+.trilha b { font: 700 var(--t-m)/1.2 var(--serif); color: var(--pergaminho); }
+.trilha span:not(.marco) { font-size: var(--t-xs); line-height: 1.35; }
+.trilha .conta { color: var(--pergaminho-3); }
+.trilha .completo .marco { background: var(--verdete-escuro); border-color: var(--verdete); }
+.trilha .completo .conta { color: var(--verdete); }
+.trilha [aria-current="step"] .marco { background: var(--ouro); border-color: #f0c873; box-shadow: 0 0 0 4px rgba(217, 167, 74, .18); }
+.trilha [aria-current="step"] b { color: var(--ouro); }
+
+.penalidade { margin: 0; padding: 14px 16px; background: var(--pedra-2); border-radius: 10px; color: var(--pergaminho-2); }
+.penalidade b { font: 700 var(--t-l)/1 var(--serif); color: var(--sangue); margin-right: 4px; }
+.a-confirmar { margin: 10px 0 0; padding: 10px 14px; border-left: 3px solid var(--r-magic); background: var(--pedra-2); border-radius: 0 8px 8px 0; font-size: var(--t-s); color: var(--pergaminho-2); }
+.painel-campanha .vazio, .painel-campanha .explica { color: var(--pergaminho-2); font-size: var(--t-s); margin: 0 0 12px; }
+
+.recompensas { list-style: none; margin: 0; padding: 0; }
+.recompensas label { display: grid; grid-template-columns: 22px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--pedra-2); cursor: pointer; }
+.recompensas input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--verdete); }
+.recompensas b { display: block; font-weight: 500; }
+.recompensas .onde { font-size: var(--t-s); color: var(--pergaminho-2); }
+.recompensas label:has(input:checked) b { color: var(--pergaminho-3); text-decoration: line-through; text-decoration-color: var(--veio); }
+.recompensas label:has(input:checked) .onde { color: var(--pergaminho-3); }
+
+.chefes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.chefes li { padding: 12px 14px; background: var(--pedra-2); border-radius: 10px; }
+.chefes b { font: 700 var(--t-m)/1.3 var(--serif); }
+.chefes .dano { margin-left: 10px; font-size: var(--t-xs); color: var(--sangue); }
+.chefes p { margin: 4px 0 0; font-size: var(--t-s); color: var(--pergaminho-2); }
+
+.defesas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 12px; align-items: end; }
+.defesas label { display: grid; gap: 4px; font-size: var(--t-s); color: var(--pergaminho-2); }
+.defesas input { background: var(--pedra-2); border: 1px solid var(--veio); border-radius: 8px; padding: 8px 10px; color: var(--pergaminho); font: inherit; font-variant-numeric: tabular-nums; }
+.defesas input:focus { outline: 0; border-color: var(--verdete); }
+.defesas button { grid-column: 1 / -1; justify-self: start; }
+
+.diagnostico { list-style: none; margin: 18px 0 12px; padding: 0; display: grid; gap: 6px; }
+.diagnostico li { display: grid; grid-template-columns: 74px 1fr; gap: 0 12px; padding: 10px 14px; border-left: 3px solid; background: var(--pedra-2); border-radius: 0 8px 8px 0; }
+.diagnostico p { grid-column: 2; margin: 2px 0 0; font-size: var(--t-s); color: var(--pergaminho-2); }
+.diagnostico .estado-defesa { grid-row: span 2; font-size: var(--t-xs); font-weight: 700; padding-top: 2px; }
+.diagnostico .perigo { border-color: var(--sangue); } .diagnostico .perigo .estado-defesa { color: var(--sangue); }
+.diagnostico .atencao { border-color: var(--ouro); } .diagnostico .atencao .estado-defesa { color: var(--ouro); }
+.diagnostico .ok { border-color: var(--verdete); } .diagnostico .ok .estado-defesa { color: var(--verdete); }
+.tudo-ok { color: var(--verdete); font-size: var(--t-s); }
+
+.zonas { margin: 0; padding-left: 22px; columns: 2; column-gap: 32px; font-size: var(--t-s); color: var(--pergaminho-2); }
+.zonas li { break-inside: avoid; margin-bottom: 3px; }
+.zonas li::marker { color: var(--pergaminho-3); }
+.painel-campanha .fonte { margin-top: 28px; font-size: var(--t-xs); color: var(--pergaminho-3); }
+
+@media (max-width: 900px) { .trilha { grid-template-columns: repeat(3, 1fr); row-gap: 12px; } .trilha li:nth-child(4)::before { display: none; } .defesas { grid-template-columns: 1fr 1fr; } .zonas { columns: 1; } }

@@ -1,0 +1,33 @@
+/* Aba Loot filter */
+.rigores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; border: 0; padding: 0; margin: 0; }
+.rigores legend { font: 500 var(--t-s) var(--sans); color: var(--pergaminho-3); margin-bottom: 8px; }
+.rigor { position: relative; display: block; padding: 14px 16px; border: 1px solid var(--veio); border-radius: 12px; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.rigor input { position: absolute; opacity: 0; }
+.rigor b { display: block; font: 700 var(--t-m)/1.3 var(--serif); margin-bottom: 4px; }
+.rigor span { font-size: var(--t-s); color: var(--pergaminho-2); line-height: 1.45; }
+.rigor:has(input:checked) { border-color: var(--verdete); background: rgba(91, 179, 162, .08); }
+.rigor:has(input:focus-visible) { outline: 2px solid var(--verdete); outline-offset: 2px; }
+.opcoes { display: grid; gap: 10px; margin: 18px 0 24px; }
+.opcoes label { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+.opcoes input { accent-color: var(--verdete); width: 16px; height: 16px; }
+.salvar { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.salvar .ok { color: var(--verdete); font-size: var(--t-s); }
+.salvar .erro { color: var(--sangue); font-size: var(--t-s); }
+.passos { margin: 0; padding-left: 22px; color: var(--pergaminho-2); }
+.passos li { margin-bottom: 4px; }
+.passos b { color: var(--pergaminho); font-weight: 500; }
+.tier { margin-bottom: 26px; }
+.tier-cabeca { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.tier-cabeca p { margin: 0; color: var(--pergaminho-2); font-size: var(--t-s); }
+/* Rótulo como aparece no chão do jogo */
+.drop { display: inline-block; padding: 3px 10px; border: 1.5px solid; font: 700 var(--t-s)/1.3 var(--sans); white-space: nowrap; }
+.drop.S { color: #fff; border-color: rgb(255 80 60); background: rgb(170 25 25); font-size: 15px; }
+.drop.A { color: rgb(30 18 0); border-color: rgb(30 18 0); background: var(--ouro); }
+.drop.B { color: var(--ouro); border-color: var(--ouro); background: rgb(35 25 18); }
+.itens { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 4px 18px; }
+.itens li { display: grid; grid-template-columns: 28px 1fr auto; gap: 10px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--pedra-2); font-size: var(--t-s); }
+.itens img { width: 28px; height: 28px; object-fit: contain; }
+.itens .p { color: var(--ouro); font-variant-numeric: lining-nums tabular-nums; }
+.mais { color: var(--pergaminho-3); font-size: var(--t-xs); margin-top: 6px; }
+
+@media (max-width: 900px) { .rigores { grid-template-columns: 1fr; } }

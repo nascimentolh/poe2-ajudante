@@ -1,0 +1,39 @@
+# Nova versão: roda os testes, gera o instalador e publica a Release com o .exe.
+# Para lançar: npm version patch && git push --follow-tags
+name: Nova versão
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  instalador:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Versão da tag bate com o package.json
+        shell: bash
+        run: |
+          v="v$(node -p "require('./package.json').version")"
+          [ "$v" = "$GITHUB_REF_NAME" ] || { echo "Tag $GITHUB_REF_NAME, mas package.json diz $v"; exit 1; }
+
+      - run: npm ci
+      - run: npm test
+
+      - name: Gerar instalador
+        run: npx electron-builder --win --publish never
+
+      - name: Publicar release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.exe --title "PoE2 Ajudante $GITHUB_REF_NAME" --generate-notes

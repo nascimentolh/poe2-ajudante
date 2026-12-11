@@ -1,0 +1,88 @@
+{
+  "fonte": "Maxroll (campanha e recompensas permanentes, 2026), poe2dex, patch notes 1.0.0. Atos 5 e 6 ainda sem guia publicado no lançamento do 1.0.",
+  "atos": [
+    {
+      "n": 1, "nivel": "1 a 15", "penalidade": 0, "confirmado": true,
+      "zonas": ["The Riverbank", "Clearfell", "Mud Burrow", "The Grelwood", "The Red Vale", "The Grim Tangle", "Cemetery of the Eternals", "Tomb of the Consort", "Hunting Grounds", "Freythorn", "Ogham Farmlands", "Ogham Village", "Manor Ramparts", "Ogham Manor"],
+      "recompensas": [
+        { "id": "a1-beira", "onde": "Clearfell", "o_que": "Mate a Beira", "ganho": "+10% resistência a gelo" },
+        { "id": "a1-crowbell", "onde": "Hunting Grounds", "o_que": "Mate o Crowbell e use o livro", "ganho": "+2 pontos de passiva" },
+        { "id": "a1-king", "onde": "Freythorn", "o_que": "Invoque e mate o King in the Mists (ritual)", "ganho": "+30 de espírito" },
+        { "id": "a1-lute", "onde": "Ogham Farmlands", "o_que": "Ache o alaúde e devolva para a Una", "ganho": "+2 pontos de passiva" },
+        { "id": "a1-candlemass", "onde": "Ogham Manor", "o_que": "Mate o Candlemass e clique no Psalm of Madness", "ganho": "+20 de vida máxima" }
+      ],
+      "chefes": [
+        { "nome": "King in the Mists", "dano": "físico e caos", "dica": "Com o debuff roxo, continue se mexendo; com o vermelho, fique parado." },
+        { "nome": "The Executioner", "dano": "físico e fogo", "dica": "Role (dodge) para escapar das pancadas no chão." },
+        { "nome": "Count Geonor", "dano": "físico e gelo", "dica": "Tem fase de lobos e de névoa. Leve resistência a gelo." }
+      ]
+    },
+    {
+      "n": 2, "nivel": "15 a 28", "penalidade": -10, "confirmado": true,
+      "zonas": ["Vastiri Outskirts", "Ardura Caravan (cidade)", "Mawdun Quarry", "Mawdun Mine", "The Halani Gates", "Traitor's Passage", "Mastodon Badlands", "The Bone Pits", "Keth", "The Lost City", "Buried Shrines", "Valley of the Titans", "The Titan Grotto", "Deshar", "Path of Mourning", "The Spires of Deshar", "The Dreadnought"],
+      "recompensas": [
+        { "id": "a2-sekhemas", "onde": "Traitor's Passage (depois da Balbala)", "o_que": "Faça a Trial of the Sekhemas", "ganho": "Primeira ascendência (+2 pontos de ascendência)" },
+        { "id": "a2-kabala", "onde": "Keth", "o_que": "Mate a Kabala", "ganho": "+2 pontos de passiva" },
+        { "id": "a2-relics", "onde": "Keth e The Bone Pits → Valley of the Titans", "o_que": "Leve as relíquias até o altar", "ganho": "+1 espaço de charm e um bônus" },
+        { "id": "a2-letter", "onde": "Deshar", "o_que": "Ache a Final Letter to Shambrin", "ganho": "+2 pontos de passiva" },
+        { "id": "a2-garukhan", "onde": "The Spires of Deshar", "o_que": "Ative o santuário das Sisters of Garukhan", "ganho": "+10% resistência a raio" }
+      ],
+      "chefes": [
+        { "nome": "Rudja", "dano": "fogo", "dica": "Resistência a fogo ou um Ruby Charm." },
+        { "nome": "Azarian", "dano": "fogo", "dica": "O santuário antes dele dá um Ruby Ring: pegue." },
+        { "nome": "Jamanra", "dano": "físico e raio", "dica": "Duas fases. Leve resistência a raio." }
+      ]
+    },
+    {
+      "n": 3, "nivel": "28 a 42", "penalidade": -20, "confirmado": true,
+      "zonas": ["Sandswept Marsh", "Ziggurat Encampment (cidade)", "Jungle Ruins", "The Venom Crypts", "Infested Barrens", "Chimeral Wetlands", "Jiquani's Machinarium", "Jiquani's Sanctum", "Matlan Waterways", "The Azak Bog", "The Drowned City", "The Molten Vault", "Apex of Filth", "Temple of Kopec", "Utzaal", "Aggorat", "The Black Chambers"],
+      "recompensas": [
+        { "id": "a3-silverfist", "onde": "Jungle Ruins", "o_que": "Mate o Mighty Silverfist", "ganho": "+2 pontos de passiva" },
+        { "id": "a3-servi", "onde": "The Venom Crypts", "o_que": "Leve o Venom Vial para a Servi", "ganho": "Escolha permanente: limiar de atordoamento, de ailment ou regeneração de mana" },
+        { "id": "a3-chaos", "onde": "Chimeral Wetlands (Temple of Chaos)", "o_que": "Faça a Trial of Chaos (precisa de um Inscribed Ultimatum nível 38)", "ganho": "Segunda ascendência (+2 pontos de ascendência)" },
+        { "id": "a3-blackjaw", "onde": "Jiquani's Machinarium", "o_que": "Mate o Blackjaw (precisa do Small Soul Core)", "ganho": "+10% resistência a fogo" },
+        { "id": "a3-ignagduk", "onde": "The Azak Bog", "o_que": "Mate o Ignagduk", "ganho": "+30 de espírito" },
+        { "id": "a3-heart", "onde": "Aggorat", "o_que": "Use o Sacrificial Heart no altar", "ganho": "+2 pontos de passiva" }
+      ],
+      "chefes": [
+        { "nome": "Xyclucian", "dano": "todos os elementos e caos", "dica": "Equilibre as resistências antes de entrar." },
+        { "nome": "Mektul", "dano": "fogo, com tempo apertado", "dica": "Precisa de dano suficiente. Se não der, volte com equipamento melhor." },
+        { "nome": "Viper Napuatzi", "dano": "veneno e caos", "dica": "Muito difícil para iniciante. Leve resistência a caos ou um charm que cura veneno." },
+        { "nome": "Doryani", "dano": "físico e elemental", "dica": "Três fases. Chegue com vida e frascos cheios." }
+      ]
+    },
+    {
+      "n": 4, "nivel": "42 a 52", "penalidade": -30, "confirmado": true,
+      "zonas": ["Kingsmarch (cidade)", "Isle of Kin", "Volcanic Warrens", "Kedge Bay", "Journey's End", "Abandoned Prison", "Solitary Confinement", "Whakapanu Island", "Singing Caverns", "Shrike Island", "Eye of Hinekora", "Halls of the Dead", "Trial of the Ancestors", "Arastas", "The Excavation", "Ngakanu", "Heart of the Tribe"],
+      "recompensas": [
+        { "id": "a4-ange", "onde": "Kingsmarch", "o_que": "Fale com a Ange", "ganho": "Libera a Currency Exchange, o trade assíncrono e o hideout" },
+        { "id": "a4-silent", "onde": "Eye of Hinekora", "o_que": "Faça o Silent Hall", "ganho": "+5% mana máxima" },
+        { "id": "a4-yama", "onde": "Trial of the Ancestors", "o_que": "Mate o Yama the White e fale com a Hinekora", "ganho": "+2 pontos de passiva" },
+        { "id": "a4-segundo", "onde": "Journey's End ou Isle of Kin (fontes divergem)", "o_que": "Mate o Omniphobia ou o Blind Beast", "ganho": "+2 pontos de passiva" },
+        { "id": "a4-tattoos", "onde": "Halls of the Dead", "o_que": "Faça os 3 testes das tatuagens", "ganho": "Cada um: +5% numa resistência ou +5 num atributo" },
+        { "id": "a4-prison", "onde": "Abandoned Prison", "o_que": "Ative a Goddess of Justice", "ganho": "Escolha de recuperação de frascos" },
+        { "id": "a4-fin", "onde": "Whakapanu Island", "o_que": "Entregue a Shark Fin", "ganho": "Escolha de bônus de defesa" }
+      ],
+      "chefes": [
+        { "nome": "The Prisoner", "dano": "gelo", "dica": "Use a balista para parar a regeneração dele." },
+        { "nome": "Diamora", "dano": "gelo", "dica": "Leve um Thawing Charm." },
+        { "nome": "Tavakai", "dano": "todos os elementos", "dica": "Chegue com as resistências no máximo (75%)." }
+      ]
+    },
+    {
+      "n": 5, "nivel": "52 a 60", "penalidade": -40, "confirmado": false,
+      "zonas": ["Oriath (zonas ainda sem guia confirmado)"],
+      "recompensas": [
+        { "id": "a5-ex-interludios", "onde": "A confirmar", "o_que": "As recompensas dos antigos interlúdios (cerca de +6 pontos de passiva, +40 de espírito e +5% de vida) provavelmente foram para cá", "ganho": "A confirmar quando sair guia do 1.0" }
+      ],
+      "chefes": []
+    },
+    {
+      "n": 6, "nivel": "60 a 65", "penalidade": -50, "confirmado": false,
+      "zonas": ["Ainda sem informação publicada"],
+      "recompensas": [],
+      "chefes": []
+    }
+  ],
+  "endgame": { "penalidade": -60, "nivel": "65+ (mapas)" }
+}

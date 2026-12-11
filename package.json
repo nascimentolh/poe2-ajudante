@@ -1,0 +1,47 @@
+{
+  "name": "poe2-ajudante",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "dados": "node scripts/atualizar-dados.js",
+    "instalador": "electron-builder --win",
+    "servidor": "node servidor/servidor.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@fontsource/alegreya": "^5.3.1",
+    "@fontsource/alegreya-sans": "^5.3.1",
+    "dompurify": "^3.5.1",
+    "marked": "^18.4.1"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "description": "Ajudante de Path of Exile 2 para iniciantes",
+  "build": {
+    "appId": "br.poe2ajudante.app",
+    "productName": "PoE2 Ajudante",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**",
+      "!src/**/*.test.js",
+      "dados/**",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "src/comum/icone.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "PoE2 Ajudante"
+    }
+  }
+}
