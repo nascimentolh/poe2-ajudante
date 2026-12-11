@@ -30,19 +30,25 @@ function bfs(pegos, alvos, permitido) {
 function seguir(inicio, nomes, dentro) {
   const pegos = new Set([inicio]), ordem = [], faltando = [];
   const permitido = k => dentro(k) && !nodes[k].escolha && !ehObjetivo(nodes[k]);
+  // Alguns notables só se alcançam atravessando outro. Keystone nunca: muda a build inteira.
+  const porNotable = k => dentro(k) && !nodes[k].escolha && nodes[k].tipo !== 'keystone';
   for (const nome of nomes || []) {
     const alvos = new Set(Object.keys(nodes).filter(k => dentro(k) && ehObjetivo(nodes[k]) && norm(nodes[k].nome) === norm(nome)));
-    const c = alvos.size && bfs(pegos, alvos, permitido);
+    if ([...alvos].some(k => pegos.has(k))) continue; // já ficou no caminho de outro
+    const c = alvos.size && (bfs(pegos, alvos, permitido) || bfs(pegos, alvos, porNotable));
     if (!c) { faltando.push(nome); continue; }
     for (const k of c) { pegos.add(k); ordem.push(k); }
   }
   return { ordem, faltando };
 }
 
+// A IA às vezes completa o nome: "Deadeye (planejada)".
+const acharAsc = (classe, nome) => classe.ascendencias.find(a => new RegExp(`^${norm(a.nome)}(?![a-z])`).test(norm(nome)));
+
 function planejar(build) {
   const classe = arvore.classes.find(c => norm(c.nome) === norm(build.classe));
   if (!classe) throw new Error(`Classe desconhecida: ${build.classe}`);
-  const asc = classe.ascendencias.find(a => norm(a.nome) === norm(build.ascendancy));
+  const asc = acharAsc(classe, build.ascendancy);
   const outrosInicios = k => nodes[k].classes && k !== classe.inicio;
   const principal = seguir(classe.inicio, build.notables_alvo, k => !nodes[k].asc && !outrosInicios(k));
   let ascend = { ordem: [], faltando: [] };
@@ -55,7 +61,8 @@ function planejar(build) {
 
 function exportar(build) {
   const p = planejar(build);
-  const alvo = k => ehObjetivo(nodes[k]) ? { id: nodes[k].id, additional_text: `<gold>{${nodes[k].nome}}\nObjetivo escolhido pelo seu coach.` } : nodes[k].id;
+  const escolhidos = new Set([...(build.notables_alvo || []), ...(build.ascendencia_notables || [])].map(norm));
+  const alvo = k => ehObjetivo(nodes[k]) && escolhidos.has(norm(nodes[k].nome)) ? { id: nodes[k].id, additional_text: `<gold>{${nodes[k].nome}}\nObjetivo escolhido pelo seu coach.` } : nodes[k].id;
   const semGema = [];
   const skills = (build.skills || []).map(s => {
     const id = gemas.skills[s.gema];

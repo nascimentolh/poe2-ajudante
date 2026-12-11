@@ -29,7 +29,7 @@ const TOOL = {
     properties: {
       resumo: { type: 'string', description: 'Ideia da build em 1-2 frases' },
       classe: { type: 'string' },
-      ascendancy: { type: 'string', description: 'Ascendência escolhida ou planejada; vazio se ainda não' },
+      ascendancy: { type: 'string', description: 'Ascendência escolhida ou planejada: só o nome exato da lista, sem comentários; vazio se ainda não' },
       nivel: { type: 'integer' },
       estilo: { type: 'string', description: 'Estilo de jogo do jogador' },
       skills: {
@@ -51,6 +51,16 @@ const TOOL = {
 // eager_input_streaming desliga a validação do servidor: validamos aqui.
 const valido = i => i && typeof i === 'object' && CAMPOS.every(k => k in i) && Array.isArray(i.skills);
 
+// A API divide o texto em blocos a cada citação da web: blocos seguidos são a mesma frase.
+function juntarTexto(content) {
+  let out = '', antes = null;
+  for (const b of content) {
+    if (b.type === 'text') out += (out && antes !== 'text' ? '\n\n' : '') + b.text;
+    antes = b.type;
+  }
+  return out;
+}
+
 const CATALOGO = arvore.catalogo();
 const PREFIXO =/^\[Build salva atualmente\]\n.*?\n\n/s;
 
@@ -62,6 +72,7 @@ function criar(arquivo, apiKey, contexto = () => '') {
   // ponytail: histórico cresce sem compactação; o botão "Nova conversa" zera as mensagens e mantém a build.
   // onEvt({tipo:'texto', delta}) a cada pedaço de texto; onEvt({tipo:'status', texto}) quando pesquisa na web.
   async function enviar(texto, onEvt = () => {}) {
+    const antes = store.messages.length;
     store.messages.push({
       role: 'user',
       content: [{ type: 'text', text: `[Build salva atualmente]\n${JSON.stringify(store.build)}\n${contexto()}\n\n${texto}` }],
@@ -72,7 +83,9 @@ function criar(arquivo, apiKey, contexto = () => '') {
       const stream = client.beta.messages.stream({
         model: 'claude-opus-5-5',
         max_tokens: 64000,
-        betas: ['server-side-fallback-2026-07-01'],
+        betas: ['server-side-fallback-2026-07-01', 'thinking-binding-controls-2026-08-01'],
+        // Atualizar o app muda prompt, ferramentas ou dados do jogo. Sem isto, a API recusa (400) toda conversa salva antes.
+        thinking: { type: 'adaptive', block_binding: { prefix_mismatch_behavior: 'drop_block' } },
         fallbacks: 'default',
         output_config: { effort: 'high' },
         cache_control: { type: 'ephemeral' },
@@ -89,10 +102,14 @@ function criar(arquivo, apiKey, contexto = () => '') {
         if (b?.type === 'server_tool_use') onEvt({ tipo: 'status', texto: 'Consultando o patch atual na web…' });
         if (b?.type === 'tool_use') onEvt({ tipo: 'status', texto: 'Atualizando sua ficha de build…' });
       });
-      const resp = await stream.finalMessage();
+      const resp = await stream.finalMessage().catch(e => {
+        if (store.messages.length === antes + 1) store.messages.pop(); // nada respondido: não duplicar ao reenviar
+        throw e;
+      });
 
       store.messages.push({ role: 'assistant', content: resp.content });
-      respostas.push(...resp.content.filter(b => b.type === 'text').map(b => b.text));
+      const dito = juntarTexto(resp.content);
+      if (dito) respostas.push(dito);
       salvar();
 
       if (resp.stop_reason === 'pause_turn') continue;
@@ -122,11 +139,11 @@ function criar(arquivo, apiKey, contexto = () => '') {
   function historico() {
     const out = [];
     for (const m of store.messages) {
-      const textos = (m.content || []).filter(b => b.type === 'text').map(b => b.text);
-      if (!textos.length) continue;
-      if (m.role === 'user') out.push({ quem: 'eu', texto: textos.join('\n').replace(PREFIXO, '') });
-      else if (out.at(-1)?.quem === 'ia') out.at(-1).texto += '\n\n' + textos.join('\n\n');
-      else out.push({ quem: 'ia', texto: textos.join('\n\n') });
+      const texto = juntarTexto(m.content || []);
+      if (!texto) continue;
+      if (m.role === 'user') out.push({ quem: 'eu', texto: texto.replace(PREFIXO, '') });
+      else if (out.at(-1)?.quem === 'ia') out.at(-1).texto += '\n\n' + texto;
+      else out.push({ quem: 'ia', texto });
     }
     return out;
   }

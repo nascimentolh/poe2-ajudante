@@ -79,8 +79,8 @@ async function enviar(texto) {
   estado.className = 'estado'; estado.textContent = 'Pensando…';
   el.appendChild(estado); rolar();
 
-  let acumulado = '', agendado = false;
-  const pintar = () => { agendado = false; el.innerHTML = md(acumulado); el.appendChild(estado); rolar(); };
+  let acumulado = '', agendado = false, acabou = false;
+  const pintar = () => { agendado = false; if (acabou) return; el.innerHTML = md(acumulado); el.appendChild(estado); rolar(); };
   ouvinte = evt => {
     if (evt.tipo === 'texto') { acumulado += evt.delta; estado.textContent = 'Escrevendo…'; }
     if (evt.tipo === 'status') estado.textContent = evt.texto;
@@ -88,7 +88,7 @@ async function enviar(texto) {
   };
 
   const r = await app.enviar(texto);
-  ouvinte = null;
+  ouvinte = null; acabou = true; // um quadro já agendado não pode repintar por cima da resposta final
   if (r.erro) {
     el.className = 'msg ia erro'; el.textContent = r.erro;
     if (r.semChave) temChave = false;
