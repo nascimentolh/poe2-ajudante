@@ -9,7 +9,8 @@ const CX_TYPES = ['Currency', 'Fragments', 'Abyss', 'UncutGems', 'LineageSupport
 const UNIQUE_TYPES = ['UniqueWeapons', 'UniqueArmours', 'UniqueAccessories', 'UniqueFlasks', 'UniqueCharms',
   'UniqueJewels', 'UniqueSanctumRelics', 'UniqueTablets', 'PrecursorTablets'];
 
-const state = { league: null, rates: {}, byName: new Map(), updated: null, error: null };
+// ligaAtual: a liga do jogo agora. league: a liga de onde vieram os preços (outra, se a atual ainda não tem).
+const state = { ligaAtual: null, league: null, rates: {}, byName: new Map(), updated: null, error: null };
 
 async function get(path) {
   const r = await fetch(BASE + path, { headers: { 'User-Agent': UA } });
@@ -23,6 +24,7 @@ async function refresh() {
   try {
     // Usa a primeira liga (a atual) que já tenha preços. Liga recém-lançada pode vir vazia.
     const leagues = process.env.POE2_LEAGUE ? [{ id: process.env.POE2_LEAGUE }] : await get('/leagues');
+    state.ligaAtual = leagues[0]?.id || null;
     let league, cur;
     for (const { id } of leagues) {
       cur = await get('/exchange/current/overview' + q(id, 'Currency'));

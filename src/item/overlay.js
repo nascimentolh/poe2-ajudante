@@ -41,6 +41,7 @@ function renderItem(d) {
       <button class="fechar" id="fechar" aria-label="Fechar">Esc</button>
     </div>
     ${valor}
+    ${avisoLiga(d) ? `<ul class="avisos"><li class="alto">${avisoLiga(d)}</li></ul>` : ''}
     ${d.avisos?.length ? `<ul class="avisos">${d.avisos.map(a => `<li class="${a.nivel}">${esc(a.texto)}</li>`).join('')}</ul>` : ''}
     ${d.moeda ? `<div class="serve"><strong>Para que serve:</strong> ${esc(d.moeda)}</div>`
       : d.raridade ? `<div class="serve">${esc(d.raridade)}</div>` : ''}

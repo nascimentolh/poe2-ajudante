@@ -105,7 +105,7 @@ app.on('ia-evt', evt => ouvinte?.(evt));
 
 function barra() {
   const p = precos.error ? `<span class="erro">Preços indisponíveis: ${esc(precos.error)}</span>`
-    : precos.league ? `Preços da liga ${esc(precos.league)}, atualizados ${haQuanto(precos.updated)}` : 'Carregando preços…';
+    : precos.league ? `Preços da liga ${esc(precos.league)}, atualizados ${haQuanto(precos.updated)}${avisoLiga(precos) && `. ${avisoLiga(precos)}`}` : 'Carregando preços…';
   return `<div class="barra"><span>${aviso ? `<span class="erro">${esc(aviso)}</span>` : p}</span>
     <span><button id="nova">Nova conversa</button> &nbsp; <button id="trocar">Chave da API</button></span></div>`;
 }

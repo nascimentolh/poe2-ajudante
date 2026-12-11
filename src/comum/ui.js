@@ -13,6 +13,10 @@ function sparkline(dados, sobe) {
   return `<svg viewBox="0 0 96 22" aria-hidden="true"><polyline points="${xy}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" class="${sobe ? 'sobe' : 'desce'}"/></svg>`;
 }
 
+// Liga recém-lançada ainda sem preços: avisa que os valores mostrados são de outra liga.
+const avisoLiga = p => p.league && p.ligaAtual && p.league !== p.ligaAtual
+  ? `Ainda sem preços da ${esc(p.ligaAtual)}, mostrando os da ${esc(p.league)}.` : '';
+
 function haQuanto(iso) {
   if (!iso) return '';
   const min = Math.round((Date.now() - new Date(iso)) / 60000);

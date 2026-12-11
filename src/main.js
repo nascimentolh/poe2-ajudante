@@ -51,7 +51,7 @@ function lerChave() {
 
 function statusPrecos() {
   const s = precos.state;
-  return { league: s.league, updated: s.updated?.toISOString(), error: s.error, itens: s.byName.size, rates: s.rates };
+  return { league: s.league, ligaAtual: s.ligaAtual, updated: s.updated?.toISOString(), error: s.error, itens: s.byName.size, rates: s.rates };
 }
 
 /* ---------- Loot filter ---------- */
@@ -156,7 +156,7 @@ async function checarItem() {
     dados.moeda = Item.MOEDAS[item.name];
     dados.dicas = Item.explain(item);
     dados.avisos = Item.avisos(item, p, s.rates);
-    if (s.league) dados.trade = Item.tradeUrl(item, s.league);
+    if (s.ligaAtual) dados.trade = Item.tradeUrl(item, s.ligaAtual);
   }
   const { x, y } = screen.getCursorScreenPoint();
   const wa = screen.getDisplayNearestPoint({ x, y }).workArea;

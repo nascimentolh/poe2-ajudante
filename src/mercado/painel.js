@@ -12,6 +12,7 @@ async function renderMercado(msgAlerta = '') {
   painelMercado.innerHTML = `
     <h1>Mercado</h1>
     <p class="lead">Quanto você está fazendo nesta sessão e os itens que você está de olho.</p>
+    ${avisoLiga(precos) && `<p class="aviso-liga">${avisoLiga(precos)}</p>`}
 
     <h2>Loot da sessão</h2>
     ${s.qtd ? `

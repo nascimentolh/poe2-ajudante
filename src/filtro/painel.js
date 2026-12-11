@@ -14,6 +14,7 @@ async function renderFiltro(msg) {
   painelFiltro.innerHTML = `
     <h1>Seu loot filter</h1>
     <p class="lead">Destaca no chão o que vale dinheiro agora${liga ? `, pelos preços da liga ${esc(liga)}` : ''}, e esconde o lixo conforme o rigor que você escolher. Moedas, gemas e itens novos da liga nunca somem.</p>
+    ${avisoLiga(d.precos) && `<p class="aviso-liga">${avisoLiga(d.precos)}</p>`}
 
     <fieldset class="rigores"><legend>Quanto esconder</legend>
       ${Object.entries(d.rigor).map(([k, desc]) => `<label class="rigor"><input type="radio" name="rigor" value="${k}" ${c.rigor === k ? 'checked' : ''}>

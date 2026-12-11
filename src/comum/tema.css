@@ -71,3 +71,5 @@ kbd { font: 700 var(--t-xs) var(--sans); border: 1px solid var(--veio); border-b
 
 /* Botão com cara de link */
 button.link { border: 0; padding: 0; color: var(--verdete); text-decoration: underline; text-underline-offset: 3px; font-size: inherit; border-radius: 0; }
+
+.aviso-liga { padding: 8px 14px; border-left: 3px solid var(--ouro); background: var(--pedra-2); border-radius: 0 8px 8px 0; font-size: var(--t-s); }
